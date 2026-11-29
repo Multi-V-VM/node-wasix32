@@ -242,6 +242,20 @@ The libuv Conan recipe is kept up to date by Conan maintainers and community con
 If the version is out of date, please [create an issue or pull request](https://github.com/conan-io/conan-center-index) on the ConanCenterIndex repository.
 
 
+### Building the WASIX32 static library
+
+With CMake 3.13 or newer and the WASIX compiler wrappers (`wasixcc`,
+`wasix++`, `wasixld`, `wasixar`, `wasixranlib`) on `PATH`, run this from
+the libuv source directory:
+
+```bash
+WASIXCC_SYSROOT=/absolute/path/to/sysroot32-ehpic bash wasix.sh
+```
+
+Use a WASIX32 sysroot that supports PIC and WebAssembly exceptions. The
+archive is built in `build/wasix32`, separately from native builds. This
+builds the libuv dependency, not a Node.js executable.
+
 ### Running tests
 
 Some tests are timing sensitive. Relaxing test timeouts may be necessary

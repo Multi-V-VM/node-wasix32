@@ -9,7 +9,11 @@ set(triple wasm32-wasmer-wasi)
 set(CMAKE_C_COMPILER_TARGET ${triple})
 set(CMAKE_CXX_COMPILER_TARGET ${triple})
 set(CMAKE_ASM_COMPILER_TARGET ${triple})
-set(CMAKE_${lang}_COMPILE_OPTIONS_SYSROOT "--sysroot=$ENV{WASIXCC_SYSROOT}")
+if(NOT IS_ABSOLUTE "$ENV{WASIXCC_SYSROOT}" OR
+   NOT IS_DIRECTORY "$ENV{WASIXCC_SYSROOT}")
+  message(FATAL_ERROR "WASIXCC_SYSROOT must be the absolute path to the WASIX32 sysroot")
+endif()
+set(CMAKE_SYSROOT "$ENV{WASIXCC_SYSROOT}")
 
 set(CMAKE_C_COMPILER wasixcc)
 set(CMAKE_CXX_COMPILER wasix++)
